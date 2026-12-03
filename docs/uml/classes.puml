@@ -1,0 +1,61 @@
+@startuml
+class Perfil {
+  +id: UUID
+  +nome: String
+  +email: String
+  +tipo: TipoUsuario
+  +cursoId: int
+  +autenticar()
+}
+class Curso {
+  +id: int
+  +nome: String
+  +creditos: int
+}
+class Disciplina {
+  +id: int
+  +codigo: String
+  +nome: String
+  +creditos: int
+}
+class Semestre {
+  +id: int
+  +descricao: String
+  +dataInicio: Date
+  +dataFim: Date
+  +matriculasAbertas: Boolean
+}
+class OfertaDisciplina {
+  +id: int
+  +vagasOcupadas: int
+  +status: StatusOferta
+  +consultarVagas()
+  +encerrar()
+}
+class OpcaoMatricula {
+  +id: int
+  +tipo: TipoOpcao
+}
+class Matricula {
+  +id: int
+  +status: StatusMatricula
+  +criadaEm: DateTime
+  +cancelar()
+  +confirmar()
+}
+class NotificacaoCobranca {
+  +id: int
+  +enviada: Boolean
+  +registrar()
+}
+Curso "1" -- "1..*" Disciplina
+Curso "1" -- "0..*" Perfil : curso
+Disciplina "1" -- "0..*" OfertaDisciplina
+Semestre "1" -- "0..*" OfertaDisciplina
+Perfil "1" -- "0..*" OfertaDisciplina : professor
+Perfil "1" -- "0..*" OpcaoMatricula : aluno
+OfertaDisciplina "1" -- "0..*" OpcaoMatricula
+Perfil "1" -- "0..*" Matricula : aluno
+OfertaDisciplina "1" -- "0..*" Matricula
+Matricula "1" -- "0..1" NotificacaoCobranca
+@enduml

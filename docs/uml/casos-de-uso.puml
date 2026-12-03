@@ -1,0 +1,28 @@
+@startuml
+left to right direction
+actor Aluno
+actor Professor
+actor Secretaria
+rectangle "Sistema de Matrículas" {
+  usecase "Fazer login" as UC1
+  usecase "Consultar disciplinas e curso" as UC2
+  usecase "Selecionar 4 primeiras opções" as UC3
+  usecase "Selecionar 2 alternativas" as UC4
+  usecase "Matricular e cancelar matrícula" as UC5
+  usecase "Consultar alunos da disciplina" as UC6
+  usecase "Gerenciar cursos, disciplinas e ofertas" as UC7
+  usecase "Abrir/encerrar período de matrícula" as UC10
+  usecase "Finalizar ofertas do semestre" as UC11
+}
+Aluno --> UC1
+Aluno --> UC2
+Aluno --> UC3
+Aluno --> UC4
+Aluno --> UC5
+Professor --> UC1
+Professor --> UC6
+Secretaria --> UC1
+Secretaria --> UC7
+Secretaria --> UC10
+Secretaria --> UC11
+@enduml
