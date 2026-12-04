@@ -1,3 +1,326 @@
-body { min-height: 100vh; }
-.card { border: 0; }
-.form-select { min-height: 11rem; }
+:root {
+  --bg-ivory: #f6f4ee;
+  --bg-celestial-soft: #f2f5fa;
+  --card-surface: rgba(252, 250, 245, 0.88);
+  --card-panel: #ffffff;
+  --text-navy: #14284b;
+  --text-navy-deep: #0f1f3b;
+  --text-muted: #52637d;
+  --gold-primary: #c99b32;
+  --gold-rich: #b88619;
+  --gold-rich-top: #cf9c26;
+  --gold-rich-hover: #9c6f10;
+  --gold-light: #e5c368;
+  --gold-subtle: rgba(201, 155, 50, 0.28);
+  --royal-blue: #1648c7;
+  --royal-blue-hover: #123aa3;
+  --royal-blue-deep: #133ba3;
+  --royal-blue-deep-hover: #0f2f85;
+  --sky-tint: #eef3fb;
+  --border-soft: rgba(20, 40, 75, 0.14);
+}
+
+/* =========================================================
+   TELA DE LOGIN (isolada em body.login-page)
+   ========================================================= */
+body.login-page {
+  min-height: 100vh;
+  color: var(--text-navy);
+  background-color: var(--bg-ivory);
+  position: relative;
+  overflow-x: hidden;
+}
+
+body.login-page::before {
+  content: "";
+  position: fixed;
+  inset: -18px;
+  background:
+    linear-gradient(180deg, rgba(226, 235, 246, 0.42) 0%, rgba(244, 239, 226, 0.48) 100%),
+    url("../assets/nuvens-celestiais.jpg") center / cover no-repeat;
+  filter: blur(7px) brightness(0.94) saturate(0.92);
+  z-index: -1;
+}
+
+body.login-page .login-brand-header {
+  margin-top: 16px;
+}
+
+body.login-page .brand-symbol {
+  width: clamp(150px, 14vw, 185px);
+  max-width: 185px;
+  height: auto;
+  display: block;
+  margin-bottom: 14px;
+  filter: drop-shadow(0 6px 14px rgba(20, 40, 75, 0.12));
+}
+
+body.login-page .login-brand-header h1 {
+  color: var(--text-navy);
+  font-weight: 700;
+}
+
+body.login-page .login-brand-header .text-muted {
+  color: var(--text-muted) !important;
+}
+
+body.login-page .card {
+  background-color: var(--card-surface);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid var(--gold-subtle);
+  border-radius: 14px;
+}
+
+body.login-page .form-label {
+  color: var(--text-navy);
+  font-weight: 600;
+}
+
+body.login-page .form-control {
+  background-color: rgba(255, 255, 255, 0.92);
+  border-color: var(--border-soft);
+  color: var(--text-navy);
+}
+
+body.login-page .form-control:focus {
+  background-color: #ffffff;
+  border-color: var(--gold-primary);
+  box-shadow: 0 0 0 0.2rem rgba(201, 155, 50, 0.22);
+}
+
+body.login-page #btn-entrar.btn-primary {
+  background: linear-gradient(180deg, #1d56e0 0%, var(--royal-blue) 100%);
+  border-color: var(--gold-light);
+  color: #ffffff;
+  font-weight: 600;
+  box-shadow: 0 4px 12px rgba(22, 72, 199, 0.22);
+}
+
+body.login-page #btn-entrar.btn-primary:hover,
+body.login-page #btn-entrar.btn-primary:focus {
+  background: linear-gradient(180deg, var(--royal-blue) 0%, var(--royal-blue-hover) 100%);
+  border-color: var(--gold-primary);
+}
+
+/* =========================================================
+   PAINEL DO SISTEMA (Aluno, Professor e Secretaria)
+   ========================================================= */
+body.painel-page {
+  min-height: 100vh;
+  color: var(--text-navy);
+  background: linear-gradient(180deg, var(--bg-celestial-soft) 0%, var(--bg-ivory) 100%);
+}
+
+/* Header com identidade Himmel Schutz */
+.navbar-celestial {
+  background: linear-gradient(90deg, #14284b 0%, #1b386b 100%);
+  border-bottom: 2px solid var(--gold-primary);
+  box-shadow: 0 4px 14px rgba(20, 40, 75, 0.12);
+  padding-top: 0.65rem;
+  padding-bottom: 0.65rem;
+}
+
+.navbar-brand-symbol {
+  width: 36px;
+  height: 36px;
+  object-fit: contain;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.25));
+}
+
+.navbar-celestial .brand-name {
+  color: #f8e7b8;
+  font-weight: 700;
+  font-size: 1.08rem;
+  letter-spacing: 0.02em;
+}
+
+.navbar-celestial .brand-divider {
+  color: rgba(248, 231, 184, 0.45);
+  font-weight: 300;
+}
+
+.navbar-celestial .brand-system {
+  color: #ffffff;
+  font-weight: 500;
+  font-size: 0.98rem;
+}
+
+.navbar-celestial #usuario-logado {
+  color: #eef3fb;
+}
+
+.btn-outline-celestial {
+  color: #f8e7b8;
+  border-color: rgba(248, 231, 184, 0.55);
+}
+
+.btn-outline-celestial:hover {
+  background-color: var(--gold-rich);
+  border-color: var(--gold-light);
+  color: #ffffff;
+  font-weight: 400;
+}
+
+/* Cards e estrutura geral */
+body.painel-page .card {
+  background-color: var(--card-panel);
+  border: 1px solid var(--border-soft);
+  border-radius: 12px;
+}
+
+body.painel-page .panel-hero-card {
+  border-left: 4px solid var(--gold-primary);
+  background: linear-gradient(90deg, #ffffff 0%, #fcfaf4 100%);
+}
+
+body.painel-page h1,
+body.painel-page h2,
+body.painel-page h3 {
+  color: var(--text-navy);
+}
+
+.badge-celestial {
+  background-color: var(--sky-tint);
+  color: var(--text-navy);
+  border: 1px solid var(--gold-subtle);
+  padding: 0.45rem 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+/* Controles e botões gerais do painel */
+body.painel-page .form-control:focus,
+body.painel-page .form-select:focus {
+  border-color: var(--gold-primary);
+  box-shadow: 0 0 0 0.2rem rgba(201, 155, 50, 0.18);
+}
+
+body.painel-page .btn-primary {
+  background-color: var(--royal-blue);
+  border-color: var(--royal-blue);
+}
+
+body.painel-page .btn-primary:hover {
+  background-color: var(--royal-blue-hover);
+  border-color: var(--royal-blue-hover);
+}
+
+body.painel-page .btn-outline-primary {
+  color: var(--royal-blue);
+  border-color: var(--royal-blue);
+}
+
+body.painel-page .btn-outline-primary:hover {
+  background-color: var(--royal-blue);
+  color: #ffffff;
+}
+
+/* Botões específicos do perfil Aluno (Azul mais escuro + Dourado vivo sem negrito) */
+body.painel-page #btn-salvar-opcoes.btn-primary {
+  background-color: var(--royal-blue-deep);
+  border-color: var(--royal-blue-deep);
+  color: #ffffff;
+  font-weight: 400;
+}
+
+body.painel-page #btn-salvar-opcoes.btn-primary:hover,
+body.painel-page #btn-salvar-opcoes.btn-primary:focus {
+  background-color: var(--royal-blue-deep-hover);
+  border-color: var(--royal-blue-deep-hover);
+  color: #ffffff;
+}
+
+body.painel-page #btn-matricular-selecionadas.btn-success {
+  background: linear-gradient(180deg, var(--gold-rich-top) 0%, var(--gold-rich) 100%);
+  border-color: var(--gold-light);
+  color: #ffffff;
+  font-weight: 400;
+  text-shadow: 0 1px 2px rgba(58, 39, 0, 0.35);
+  box-shadow: 0 3px 10px rgba(184, 134, 25, 0.24);
+}
+
+body.painel-page #btn-matricular-selecionadas.btn-success:hover,
+body.painel-page #btn-matricular-selecionadas.btn-success:focus {
+  background: linear-gradient(180deg, var(--gold-rich) 0%, var(--gold-rich-hover) 100%);
+  border-color: var(--gold-primary);
+  color: #ffffff;
+  font-weight: 400;
+}
+
+/* Botões específicos do perfil Secretaria (Dourado vivo sem negrito + Azul marinho escuro) */
+body.painel-page #btn-toggle-periodo.btn-warning {
+  background: linear-gradient(180deg, var(--gold-rich-top) 0%, var(--gold-rich) 100%);
+  border-color: var(--gold-light);
+  color: #ffffff;
+  font-weight: 400;
+  text-shadow: 0 1px 2px rgba(58, 39, 0, 0.35);
+  box-shadow: 0 3px 10px rgba(184, 134, 25, 0.24);
+}
+
+body.painel-page #btn-toggle-periodo.btn-warning:hover,
+body.painel-page #btn-toggle-periodo.btn-warning:focus {
+  background: linear-gradient(180deg, var(--gold-rich) 0%, var(--gold-rich-hover) 100%);
+  border-color: var(--gold-primary);
+  color: #ffffff;
+  font-weight: 400;
+}
+
+body.painel-page #btn-finalizar-ofertas.btn-dark {
+  background-color: var(--text-navy);
+  border-color: var(--text-navy);
+  color: #ffffff;
+  font-weight: 400;
+}
+
+body.painel-page #btn-finalizar-ofertas.btn-dark:hover,
+body.painel-page #btn-finalizar-ofertas.btn-dark:focus {
+  background-color: var(--text-navy-deep);
+  border-color: var(--text-navy-deep);
+  color: #ffffff;
+  font-weight: 400;
+}
+
+/* Blocos nivelados da Secretaria */
+.sec-action-box {
+  background-color: #fcfbf8;
+  border-color: rgba(20, 40, 75, 0.12) !important;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.sec-action-box:hover {
+  border-color: var(--gold-subtle) !important;
+  box-shadow: 0 6px 16px rgba(20, 40, 75, 0.05);
+}
+
+/* Cards clicáveis das turmas do Professor */
+.turma-card-clicavel {
+  cursor: pointer;
+  background-color: #ffffff;
+  border: 1px solid var(--border-soft) !important;
+  border-left: 3px solid var(--royal-blue) !important;
+  border-radius: 10px !important;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+}
+
+.turma-card-clicavel:hover {
+  transform: translateY(-2px);
+  border-color: var(--gold-primary) !important;
+  box-shadow: 0 8px 20px rgba(20, 40, 75, 0.08);
+}
+
+.turma-card-hint {
+  color: var(--royal-blue);
+  font-weight: 600;
+}
+
+/* Modal celestial do Professor */
+.modal-celestial {
+  border: 1px solid var(--gold-subtle);
+  border-radius: 14px;
+}
+
+.modal-celestial .modal-header {
+  background: linear-gradient(90deg, var(--sky-tint) 0%, #fcfaf4 100%);
+  border-bottom: 1px solid var(--border-soft);
+}

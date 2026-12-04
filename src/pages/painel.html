@@ -3,17 +3,22 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Painel | Sistema de Matrículas</title>
+  <title>Painel | Himmel Schutz — Sistema de Matrículas</title>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
   <link href="../css/style.css" rel="stylesheet">
 </head>
-<body class="bg-light">
-  <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+<body class="painel-page">
+  <nav class="navbar navbar-expand-lg navbar-celestial sticky-top">
     <div class="container">
-      <a class="navbar-brand" href="#">Sistema de Matrículas</a>
+      <a class="navbar-brand d-flex align-items-center gap-2" href="#">
+        <img src="../assets/simbolo-himmel-schutz.png" alt="Himmel Schutz" class="navbar-brand-symbol">
+        <span class="brand-name">Himmel Schutz</span>
+        <span class="brand-divider d-none d-sm-inline">|</span>
+        <span class="brand-system d-none d-sm-inline">Sistema de Matrículas</span>
+      </a>
       <div class="d-flex align-items-center gap-3">
-        <span id="usuario-logado" class="text-white small"></span>
-        <button id="btn-sair" class="btn btn-outline-light btn-sm d-none">Sair</button>
+        <span id="usuario-logado" class="small fw-medium"></span>
+        <button id="btn-sair" class="btn btn-outline-celestial btn-sm d-none">Sair</button>
       </div>
     </div>
   </nav>
@@ -21,13 +26,13 @@
   <main class="container py-4">
     <div id="erro-painel" class="alert alert-danger d-none" role="alert"></div>
     <section id="tela-sistema">
-      <div class="card shadow-sm mb-4">
+      <div class="card shadow-sm mb-4 panel-hero-card">
         <div class="card-body d-flex flex-wrap justify-content-between align-items-center gap-2">
           <div>
             <h1 class="h4 mb-1">Painel de matrículas</h1>
             <p id="info-contexto" class="text-muted small mb-0">Carregando contexto...</p>
           </div>
-          <span id="badge-perfil" class="badge text-bg-secondary text-uppercase"></span>
+          <span id="badge-perfil" class="badge badge-celestial text-uppercase"></span>
         </div>
       </div>
 
@@ -89,7 +94,12 @@
       <!-- PROFESSOR -->
       <div id="area-professor" class="card shadow-sm mb-4 d-none">
         <div class="card-body">
-          <h2 class="h5 mb-3">Minhas disciplinas e alunos matriculados</h2>
+          <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+            <div>
+              <h2 class="h5 mb-0">Minhas disciplinas e alunos matriculados</h2>
+              <p class="text-muted small mb-0">Clique em uma disciplina para abrir a janela com a lista de alunos.</p>
+            </div>
+          </div>
           <div id="lista-turmas" class="row g-3"></div>
         </div>
       </div>
@@ -98,7 +108,7 @@
       <div id="area-secretaria" class="card shadow-sm mb-4 d-none">
         <div class="card-body">
           <h2 class="h5 mb-3">Controle de semestre e ofertas (Secretaria)</h2>
-          <div class="row g-3 align-items-end mb-3">
+          <div class="row g-3 align-items-end mb-4">
             <div class="col-md-5">
               <label for="select-semestre-sec" class="form-label">Semestre</label>
               <select id="select-semestre-sec" class="form-select" style="min-height: auto;"></select>
@@ -109,31 +119,31 @@
             </div>
           </div>
 
-          <div class="row g-3 mb-4">
-            <div class="col-md-4">
-              <form id="form-novo-curso" class="border rounded p-3 bg-white">
-                <h3 class="h6">Novo curso</h3>
+          <div class="row g-3 align-items-stretch mb-4">
+            <div class="col-md-4 d-flex">
+              <form id="form-novo-curso" class="sec-action-box border rounded p-3 w-100 d-flex flex-column">
+                <h3 class="h6 mb-3">Novo curso</h3>
                 <input id="nome-curso" class="form-control form-control-sm mb-2" placeholder="Nome do curso" required>
-                <input id="creditos-curso" class="form-control form-control-sm mb-2" type="number" min="1" placeholder="Créditos" required>
-                <button class="btn btn-sm btn-primary w-100" type="submit">Adicionar curso</button>
+                <input id="creditos-curso" class="form-control form-control-sm mb-3" type="number" min="1" placeholder="Créditos" required>
+                <button class="btn btn-sm btn-primary w-100 mt-auto" type="submit">Adicionar curso</button>
               </form>
             </div>
-            <div class="col-md-4">
-              <form id="form-nova-disciplina" class="border rounded p-3 bg-white">
-                <h3 class="h6">Nova disciplina</h3>
+            <div class="col-md-4 d-flex">
+              <form id="form-nova-disciplina" class="sec-action-box border rounded p-3 w-100 d-flex flex-column">
+                <h3 class="h6 mb-3">Nova disciplina</h3>
                 <select id="select-curso-disc" class="form-select form-select-sm mb-2" style="min-height: auto;" required></select>
                 <input id="codigo-disc" class="form-control form-control-sm mb-2" placeholder="Código (ex: DIW01)" required>
                 <input id="nome-disc" class="form-control form-control-sm mb-2" placeholder="Nome da disciplina" required>
-                <input id="creditos-disc" class="form-control form-control-sm mb-2" type="number" min="1" placeholder="Créditos" required>
-                <button class="btn btn-sm btn-primary w-100" type="submit">Adicionar disciplina</button>
+                <input id="creditos-disc" class="form-control form-control-sm mb-3" type="number" min="1" placeholder="Créditos" required>
+                <button class="btn btn-sm btn-primary w-100 mt-auto" type="submit">Adicionar disciplina</button>
               </form>
             </div>
-            <div class="col-md-4">
-              <form id="form-nova-oferta" class="border rounded p-3 bg-white">
-                <h3 class="h6">Nova oferta no semestre</h3>
+            <div class="col-md-4 d-flex">
+              <form id="form-nova-oferta" class="sec-action-box border rounded p-3 w-100 d-flex flex-column">
+                <h3 class="h6 mb-3">Nova oferta no semestre</h3>
                 <select id="select-disc-oferta" class="form-select form-select-sm mb-2" style="min-height: auto;" required></select>
-                <input id="uuid-prof-oferta" class="form-control form-control-sm mb-2" placeholder="UUID do professor (opcional)">
-                <button class="btn btn-sm btn-primary w-100" type="submit">Criar oferta</button>
+                <input id="uuid-prof-oferta" class="form-control form-control-sm mb-3" placeholder="UUID do professor (opcional)">
+                <button class="btn btn-sm btn-primary w-100 mt-auto" type="submit">Criar oferta</button>
               </form>
             </div>
           </div>
@@ -146,7 +156,96 @@
     </section>
   </main>
 
+  <!-- Modal de detalhes da turma (Professor) -->
+  <div class="modal fade" id="modal-detalhes-turma" tabindex="-1" aria-labelledby="modalTurmaTitulo" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+      <div class="modal-content modal-celestial">
+        <div class="modal-header">
+          <div>
+            <h5 class="modal-title mb-1" id="modalTurmaTitulo">Disciplina</h5>
+            <p class="small text-muted mb-0" id="modalTurmaMeta"></p>
+          </div>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button>
+        </div>
+        <div class="modal-body">
+          <h6 class="small text-uppercase text-muted fw-semibold mb-2">Alunos matriculados</h6>
+          <div id="modalTurmaAlunos"></div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-sm btn-outline-secondary" data-bs-dismiss="modal">Fechar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script type="module" src="../js/app.js"></script>
+  <script>
+    // Torna cada card de turma do professor clicável e exibe os alunos no modal
+    document.addEventListener("DOMContentLoaded", () => {
+      const listaTurmas = document.getElementById("lista-turmas");
+      const modalEl = document.getElementById("modal-detalhes-turma");
+      if (!listaTurmas || !modalEl || !window.bootstrap) return;
+
+      const modal = new bootstrap.Modal(modalEl);
+
+      const prepararCardsTurma = () => {
+        const cards = listaTurmas.querySelectorAll(".card, .border.rounded");
+        cards.forEach((card) => {
+          if (card.dataset.modalReady) return;
+          card.dataset.modalReady = "true";
+          card.classList.add("turma-card-clicavel");
+
+          // Adiciona selo discreto de ação no topo do card
+          const headerSlot = card.querySelector(".card-body") || card;
+          const dica = document.createElement("div");
+          dica.className = "turma-card-hint small mt-2";
+          dica.textContent = "Ver lista de alunos →";
+          headerSlot.appendChild(dica);
+
+          card.addEventListener("click", () => {
+            const linhas = Array.from(card.querySelectorAll("p, li, div, span"))
+              .map((el) => el.childNodes.length === 1 && el.firstChild.nodeType === 3 ? el.textContent.trim() : "")
+              .filter(Boolean);
+
+            const tituloEl = card.querySelector("h3, h4, h5, h6, strong, .fw-semibold, .fw-bold");
+            const titulo = tituloEl ? tituloEl.textContent.trim() : (linhas[0] || "Detalhes da disciplina");
+            const meta = linhas.find((t) => t !== titulo && (t.includes("Status:") || t.includes("Vagas:"))) || "";
+
+            const alunos = linhas.filter(
+              (t) => t !== titulo && t !== meta && t !== "Ver lista de alunos →"
+            );
+
+            document.getElementById("modalTurmaTitulo").textContent = titulo;
+            document.getElementById("modalTurmaMeta").textContent = meta;
+
+            const containerAlunos = document.getElementById("modalTurmaAlunos");
+            containerAlunos.innerHTML = "";
+
+            if (alunos.length === 0 || (alunos.length === 1 && alunos[0].toLowerCase().includes("nenhum aluno"))) {
+              containerAlunos.innerHTML = '<p class="text-muted small mb-0">Nenhum aluno confirmado nesta disciplina até o momento.</p>';
+            } else {
+              const ul = document.createElement("ul");
+              ul.className = "list-group list-group-flush";
+              alunos.forEach((aluno) => {
+                const li = document.createElement("li");
+                li.className = "list-group-item px-0 d-flex align-items-center justify-content-between";
+                li.textContent = aluno;
+                ul.appendChild(li);
+              });
+              containerAlunos.appendChild(ul);
+            }
+
+            modal.show();
+          });
+        });
+      };
+
+      const observer = new MutationObserver(prepararCardsTurma);
+      observer.observe(listaTurmas, { childList: true, subtree: true });
+      prepararCardsTurma();
+    });
+  </script>
 </body>
 </html>
